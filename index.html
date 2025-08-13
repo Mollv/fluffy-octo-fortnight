@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洲际皇金艺奢空间</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0c0b0a 0%, #1a1715 100%);
+            color: #e6e6e6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* 星辰背景效果 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .gold-dust {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 90% 10%, rgba(201, 168, 122, 0.15) 0%, transparent 30%),
+                        radial-gradient(circle at 10% 90%, rgba(201, 168, 122, 0.15) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 90%, rgba(201, 168, 122, 0.15) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 50px 0 40px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #c9a87a, transparent);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+            color: #f0e6d2;
+            text-shadow: 0 0 15px rgba(201, 168, 122, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a87a, transparent);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #c9a87a;
+            letter-spacing: 3px;
+            margin-top: 20px;
+        }
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            padding: 30px 0;
+        }
+        
+        .artwork {
+            width: 380px;
+            height: 500px;
+            perspective: 1500px;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        
+        .artwork-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .artwork:hover .artwork-inner {
+            transform: scale(1.25) translateZ(30px);
+        }
+        
+        .artwork-front, .artwork-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(201, 168, 122, 0.3);
+        }
+        
+        .artwork-front {
+            background: linear-gradient(45deg, #1c1c1c 0%, #2a2a2a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .artwork-back {
+            background: linear-gradient(45deg, #1c1c1c 0%, #2a2a2a 100%);
+            transform: rotateY(180deg);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .art-icon {
+            width: 160px;
+            height: 160px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(201, 168, 122, 0.1);
+            box-shadow: 0 0 25px rgba(201, 168, 122, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .art-icon::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #c9a87a;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        
+        .art-icon i {
+            font-size: 6rem;
+            color: #c9a87a;
+            text-shadow: 0 0 20px rgba(201, 168, 122, 0.5);
+        }
+        
+        .art-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #f0e6d2;
+            letter-spacing: 2px;
+        }
+        
+        .art-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #b3b3b3;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        
+        .art-details {
+            color: #c9a87a;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            padding: 12px 30px;
+            border: 1px solid #c9a87a;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            background: rgba(201, 168, 122, 0.1);
+        }
+        
+        .art-details:hover {
+            background: rgba(201, 168, 122, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(201, 168, 122, 0.3);
+        }
+        
+        .art-history {
+            color: #d9d9d9;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        
+        .art-technique {
+            font-style: italic;
+            color: #c9a87a;
+            border-left: 2px solid #c9a87a;
+            padding: 10px 0 10px 15px;
+            margin: 25px 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 9, 8, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            width: 80%;
+            max-width: 1000px;
+            height: 80vh;
+            background: rgba(28, 26, 24, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            box-shadow: 0 0 50px rgba(201, 168, 122, 0.3);
+            border: 1px solid rgba(201, 168, 122, 0.3);
+        }
+        
+        .modal-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        .modal-bg::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(28, 26, 24, 0.9) 0%, rgba(28, 26, 24, 0.6) 100%);
+        }
+        
+        .modal-text {
+            width: 60%;
+            padding: 50px;
+            z-index: 2;
+        }
+        
+        .modal-title {
+            font-size: 2.5rem;
+            color: #f0e6d2;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .modal-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: #c9a87a;
+        }
+        
+        .modal-description {
+            color: #d9d9d9;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(201, 168, 122, 0.2);
+            border: 1px solid #c9a87a;
+            border-radius: 50%;
+            color: #c9a87a;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .close-modal:hover {
+            background: rgba(201, 168, 122, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 60px 0 30px;
+            color: #777;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a87a, transparent);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .gallery {
+                gap: 40px;
+            }
+            
+            .artwork {
+                width: 340px;
+                height: 480px;
+            }
+            
+            h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .artwork {
+                width: 85%;
+                max-width: 500px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .modal-content {
+                flex-direction: column;
+                height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .modal-text {
+                width: 100%;
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .artwork {
+                height: 450px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+                letter-spacing: 3px;
+            }
+            
+            .art-title {
+                font-size: 2rem;
+            }
+            
+            .modal-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .artwork {
+                height: 420px;
+            }
+            
+            header {
+                padding: 40px 0 30px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                letter-spacing: 2px;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .art-icon {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .art-icon i {
+                font-size: 5rem;
+            }
+            
+            .modal-text {
+                padding: 25px;
+            }
+            
+            .modal-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星辰背景 -->
+    <div class="stars" id="stars"></div>
+    <div class="gold-dust"></div>
+    
+    <div class="container">
+        <header>
+            <h1>洲际皇金艺奢空间</h1>
+            <div class="subtitle">东方匠心 · 传世臻品</div>
+        </header>
+        
+        <div class="gallery">
+            <!-- 漆扇艺术品 -->
+            <div class="artwork" data-type="fan">
+                <div class="artwork-inner">
+                    <div class="artwork-front">
+                        <div class="art-icon">
+                            <i class="fas fa-fan"></i>
+                        </div>
+                        <h2 class="art-title">中式团扇</h2>
+                        <p class="art-description">以天然大漆为原料，经数十道工序精制而成，色彩绚丽，光泽如镜，尽显东方美学。</p>
+                        <div class="art-details">点击了解更多</div>
+                    </div>
+                    <div class="artwork-back">
+                        <h3>历史渊源</h3>
+                        <p class="art-history">团扇起源于汉代，盛于唐宋。采用传统大漆工艺，融合绘画、雕刻等技艺，是中国传统工艺的瑰宝。</p>
+                        <div class="art-technique">
+                            "点漆如金，描金如画" - 团扇制作需经历制胎、上漆、描绘、推光等72道工序。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 香包艺术品 -->
+            <div class="artwork" data-type="sachet">
+                <div class="artwork-inner">
+                    <div class="artwork-front">
+                        <div class="art-icon">
+                            <i class="fas fa-praying-hands"></i>
+                        </div>
+                        <h2 class="art-title">中式香包</h2>
+                        <p class="art-description">精选天然香料，手工缝制，寓意吉祥，兼具装饰与保健功效，传承千年香道文化。</p>
+                        <div class="art-details">点击了解更多</div>
+                    </div>
+                    <div class="artwork-back">
+                        <h3>文化意义</h3>
+                        <p class="art-history">香包起源于先秦，盛于唐宋。端午节佩香囊是传统习俗，有避邪驱瘟之意，亦是传递情谊的佳品。</p>
+                        <div class="art-technique">
+                            香包制作包含绣制、配香、缝制等工艺，纹样多取吉祥图案，如莲花、如意、祥云等。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 掐丝珐琅艺术品 -->
+            <div class="artwork" data-type="cloisonne">
+                <div class="artwork-inner">
+                    <div class="artwork-front">
+                        <div class="art-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h2 class="art-title">掐丝珐琅</h2>
+                        <p class="art-description">金属与矿物的完美结合，色彩绚丽，富丽堂皇，被誉为"东方艺术明珠"。</p>
+                        <div class="art-details">点击了解更多</div>
+                    </div>
+                    <div class="artwork-back">
+                        <h3>工艺特点</h3>
+                        <p class="art-history">掐丝珐琅源于元代，成熟于明代景泰年间，故又名"景泰蓝"。其制作需经制胎、掐丝、点蓝、烧蓝、磨光、镀金等108道工序。</p>
+                        <div class="art-technique">
+                            "一件珐琅，百日工" - 每件作品都凝聚着匠人数月乃至数年的心血。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 模态框 -->
+    <div class="modal" id="infoModal">
+        <div class="close-modal" id="closeModal">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="modal-content">
+            <div class="modal-bg" id="modalBg"></div>
+            <div class="modal-text">
+                <h2 class="modal-title" id="modalTitle">中式团扇</h2>
+                <p class="modal-description" id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>洲际皇金艺奢空间 © 2023 | 传承千年技艺 · 典藏东方美学</p>
+    </footer>
+    
+    <script>
+        // 创建星辰背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机大小和位置
+                const size = Math.random() * 3 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 5 + 3;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.setProperty('--duration', `${duration}s`);
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 添加鼠标悬停3D效果
+        document.querySelectorAll('.artwork').forEach(artwork => {
+            artwork.addEventListener('mousemove', (e) => {
+                const { left, top, width, height } = artwork.getBoundingClientRect();
+                const x = (e.clientX - left) / width - 0.5;
+                const y = (e.clientY - top) / height - 0.5;
+                
+                const rotateY = x * 15;
+                const rotateX = -y * 15;
+                const scale = 1.25;
+                
+                artwork.querySelector('.artwork-inner').style.transform = 
+                    `scale(${scale}) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(30px)`;
+            });
+            
+            artwork.addEventListener('mouseleave', () => {
+                artwork.querySelector('.artwork-inner').style.transform = 'scale(1) rotateX(0) rotateY(0) translateZ(0)';
+            });
+            
+            // 添加点击翻转效果
+            artwork.addEventListener('click', () => {
+                const type = artwork.dataset.type;
+                showModal(type);
+            });
+        });
+        
+        // 显示详情模态框
+        function showModal(type) {
+            const modal = document.getElementById('infoModal');
+            const modalBg = document.getElementById('modalBg');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            
+            // 设置背景和内容
+            let title = '';
+            let description = '';
+            let bgImage = '';
+            
+            switch(type) {
+                case 'fan':
+                    title = '中式团扇艺术';
+                    description = `中式团扇，又称宫扇、纨扇，是中国传统手工艺品中的瑰宝。起源于汉代，盛行于唐宋时期，不仅是纳凉工具，更是文人雅士身份与品位的象征。
+                    
+团扇制作融合了多种传统工艺：以竹为骨，以丝绢为面，再施以精美漆艺。其中大漆工艺尤为精湛，需经历制胎、裱布、刮灰、上漆、描绘、推光等72道工序。每道工序都需匠人全神贯注，一丝不苟。
+
+传统团扇的漆艺技法包括：雕漆、填漆、螺钿、描金等。其中"雕漆"需在漆层累积至5毫米以上，再以刀代笔，雕刻出山水花鸟；"描金"则用金粉勾勒图案，在灯光下熠熠生辉。
+
+明清时期，团扇成为宫廷御用之物。乾隆皇帝曾命造办处制作"百子图"团扇，扇面以金漆描绘百名童子嬉戏场景，镶嵌珍珠328颗，成为故宫博物院镇馆之宝。
+
+当代团扇艺术在传承中创新，苏州王建江大师首创"双面异色漆"技法，使团扇正反呈现不同色彩与图案，在2018年荣获"中国工艺美术百花奖"金奖。`;
+                    bgImage = 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("https://images.unsplash.com/photo-1590682328501-8d5a7a6a1e0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80")';
+                    break;
+                    
+                case 'sachet':
+                    title = '中式香包艺术';
+                    description = `中式香包，古称香囊、佩帏，是传承千年的非物质文化遗产。最早可追溯至先秦时期，《礼记》记载"男女未冠笄者，佩容臭"，其中的"容臭"即指香包。
+                    
+传统香包制作工艺包含四大步骤：首先是绣制囊袋，选用苏杭上等丝绸，以平针、打籽、盘金等刺绣技法绣制吉祥图案；其次是配香，根据《香谱》古方，将白芷、川芎、甘松等十余味药材按比例研磨混合；然后是填充，在丝绸囊袋中装入配好的香料及棉絮；最后是缝制成型，以五彩丝线编成缨络。
+
+香包纹样蕴含丰富文化内涵：石榴象征多子多福，莲花寓意纯洁高雅，五毒图案则有驱邪避害之意。汉代流行"四合云"纹样，唐代盛行宝相花，明清则以写实花鸟为主。
+
+苏州顾氏香包第六代传人顾文霞，复原了失传的"堆绫"工艺，用各色绸缎堆叠成立体图案。其作品《百鸟朝凤》耗时三年完成，囊身绣制百种禽鸟，镶嵌珍珠、玛瑙等宝石，被中国工艺美术馆收藏。
+
+现代香包艺术结合时尚设计，开发出车载香包、腕带香囊等新产品，使传统工艺焕发新生。2014年，中国香包制作技艺被列入国家级非物质文化遗产名录。`;
+                    bgImage = 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80")';
+                    break;
+                    
+                case 'cloisonne':
+                    title = '掐丝珐琅艺术';
+                    description = `掐丝珐琅，又称景泰蓝，是元明清三代宫廷御用的金属工艺品。其制作工艺源于波斯，经丝路传入中国后，与本土工艺完美融合，形成独具东方韵味的艺术形式。
+                    
+一件珐琅器的诞生需经历108道工序：首先是制胎，将紫铜板锻打成器形；其次是掐丝，用镊子将0.3毫米的铜丝弯折成图案，用白芨胶粘在胎体上；然后是点蓝，用小铲将各色珐琅釉料填入丝框；接着是烧蓝，在800℃高温下反复烧制4-5次；最后是磨光、镀金，使作品呈现宝石般光泽。
+
+明代景泰年间是珐琅艺术的鼎盛时期，因以宝石蓝为主色调，故称"景泰蓝"。现存故宫的"景泰款缠枝莲纹尊"，器身布满莲花纹饰，掐丝精细如发，釉色晶莹欲滴，代表了当时最高工艺水平。
+
+当代珐琅大师张同禄首创"珐琅珀晶"工艺，突破传统铜胎限制，可在木板、瓷器上制作珐琅。其作品《吉祥计时仪》融合钟表与珐琅工艺，在2010年上海世博会作为国礼赠予外国元首。
+
+2006年，景泰蓝制作技艺被列入首批国家级非物质文化遗产。北京珐琅厂传承古法，创新开发出"青花景泰蓝"系列，将青花瓷的雅致与珐琅的华贵完美结合，使传统工艺焕发时代光彩。`;
+                    bgImage = 'linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("https://images.unsplash.com/photo-1592409066376-a565bbf973c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80")';
+                    break;
+            }
+            
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modalBg.style.background = bgImage;
+            modal.classList.add('active');
+        }
+        
+        // 关闭模态框
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('infoModal').classList.remove('active');
+        });
+        
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            createStars();
+        });
+    </script>
+</body>
+</html>
